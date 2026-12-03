@@ -88,7 +88,8 @@ function Workspace({ conn, regions, close, reload, saveBackup, write, restoreBac
   const [backups, setBackups] = useState(false)
   const [tab, setTab] = useState<Tab>('Actuation & RT')
   // Each tab keeps its own selection, so selecting keys to remap doesn't carry over to rapid trigger and back.
-  const [selections, setSelections] = useState<Partial<Record<Tab, Set<number>>>>({})
+  // The actuation tab starts with every key selected, since travel is usually set for the whole board.
+  const [selections, setSelections] = useState<Partial<Record<Tab, Set<number>>>>(() => ({ 'Actuation & RT': new Set(KEYS.map(k => k.index)) }))
   const selected = selections[tab] ?? new Set<number>()
   const setSelected = (u: SetStateAction<Set<number>>) =>
     setSelections(prev => {
